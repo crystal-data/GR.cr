@@ -235,28 +235,35 @@
   </h2>
   
     
-      <a href="https://github.com/crystal-data/GR.cr/blob/dbf086a3b5b2a8663619c9650298d7c51f018a5a/src/grm.cr#L7" target="_blank">
+      <a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/grm.cr#L8" target="_blank">
         grm.cr
       </a>
     
     <br/>
   
     
-      <a href="https://github.com/crystal-data/GR.cr/blob/dbf086a3b5b2a8663619c9650298d7c51f018a5a/src/grm/figure.cr#L4" target="_blank">
+      <a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/grm/args.cr#L3" target="_blank">
+        grm/args.cr
+      </a>
+    
+    <br/>
+  
+    
+      <a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/grm/figure.cr#L3" target="_blank">
         grm/figure.cr
       </a>
     
     <br/>
   
     
-      <a href="https://github.com/crystal-data/GR.cr/blob/dbf086a3b5b2a8663619c9650298d7c51f018a5a/src/grm/libgrm.cr#L1" target="_blank">
+      <a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/grm/libgrm.cr#L1" target="_blank">
         grm/libgrm.cr
       </a>
     
     <br/>
   
     
-      <a href="https://github.com/crystal-data/GR.cr/blob/dbf086a3b5b2a8663619c9650298d7c51f018a5a/src/grm/plot.cr#L3" target="_blank">
+      <a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/grm/plot.cr#L3" target="_blank">
         grm/plot.cr
       </a>
     
@@ -300,7 +307,9 @@
   <ul class="list-summary">
     
       <li class="entry-summary">
-        <a href="#with_args%28%26%3ALibGRM%3A%3AArgsT-%3EVoid%29-class-method" class="signature"><strong>.with_args</strong>(& : LibGRM::ArgsT -> Void)</a>
+        <a href="#with_args%28args%3ALibGRM%3A%3AArgsT%3Dargs_new%2C%26%3ALibGRM%3A%3AArgsT-%3EVoid%29-class-method" class="signature"><strong>.with_args</strong>(args : LibGRM::ArgsT = args_new, & : LibGRM::ArgsT -> Void)</a>
+        
+          <div class="summary"><p>Takes ownership of the arguments and releases them even if the block raises.</p></div>
         
       </li>
     
@@ -321,14 +330,14 @@
   <ul class="list-summary">
     
       <li class="entry-summary">
-        <a href="#args_delete%28%2Aargs%29-instance-method" class="signature"><strong>#args_delete</strong>(*args)</a>
+        <a href="#args_delete%28args%29-instance-method" class="signature"><strong>#args_delete</strong>(args)</a>
         
       </li>
     
       <li class="entry-summary">
         <a href="#args_new-instance-method" class="signature"><strong>#args_new</strong></a>
         
-          <div class="summary"><p>Low-level LibGRM wrappers</p></div>
+          <div class="summary"><p>Argument operations report errors directly.</p></div>
         
       </li>
     
@@ -363,7 +372,7 @@
       </li>
     
       <li class="entry-summary">
-        <a href="#dump_html%28%2Aargs%29-instance-method" class="signature"><strong>#dump_html</strong>(*args)</a>
+        <a href="#dump_html%28plot_id%29-instance-method" class="signature"><strong>#dump_html</strong>(plot_id)</a>
         
       </li>
     
@@ -419,6 +428,11 @@
     
       <li class="entry-summary">
         <a href="#merge%28args%3AArgs%29-instance-method" class="signature"><strong>#merge</strong>(args : Args)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#merge%28args%3ALibGRM%3A%3AArgsT%29-instance-method" class="signature"><strong>#merge</strong>(args : LibGRM::ArgsT)</a>
         
       </li>
     
@@ -546,18 +560,23 @@
     Class Method Detail
   </h2>
   
-    <div class="entry-detail" id="with_args(&amp;:LibGRM::ArgsT-&gt;Void)-class-method">
+    <div class="entry-detail" id="with_args(args:LibGRM::ArgsT=args_new,&amp;:LibGRM::ArgsT-&gt;Void)-class-method">
       <div class="signature">
         
-        def self.<strong>with_args</strong>(& : LibGRM::ArgsT -> Void)
+        def self.<strong>with_args</strong>(args : LibGRM::ArgsT = args_new, & : LibGRM::ArgsT -> Void)
 
-        <a class="method-permalink" href="#with_args%28%26%3ALibGRM%3A%3AArgsT-%3EVoid%29-class-method">#</a>
+        <a class="method-permalink" href="#with_args%28args%3ALibGRM%3A%3AArgsT%3Dargs_new%2C%26%3ALibGRM%3A%3AArgsT-%3EVoid%29-class-method">#</a>
       </div>
+      
+        <div class="doc">
+          
+          <p>Takes ownership of the arguments and releases them even if the block raises.</p>
+        </div>
       
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/dbf086a3b5b2a8663619c9650298d7c51f018a5a/src/grm.cr#L82" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/grm.cr#L91" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -576,18 +595,18 @@
     Instance Method Detail
   </h2>
   
-    <div class="entry-detail" id="args_delete(*args)-instance-method">
+    <div class="entry-detail" id="args_delete(args)-instance-method">
       <div class="signature">
         
-        def <strong>args_delete</strong>(*args)
+        def <strong>args_delete</strong>(args)
 
-        <a class="method-permalink" href="#args_delete%28%2Aargs%29-instance-method">#</a>
+        <a class="method-permalink" href="#args_delete%28args%29-instance-method">#</a>
       </div>
       
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/dbf086a3b5b2a8663619c9650298d7c51f018a5a/src/grm.cr#L46" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/grm.cr#L48" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -602,13 +621,14 @@
       
         <div class="doc">
           
-          <p>Low-level LibGRM wrappers</p>
+          <p>Argument operations report errors directly. The global error code belongs
+to the last plot operation and may still be set during cleanup.</p>
         </div>
       
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/dbf086a3b5b2a8663619c9650298d7c51f018a5a/src/grm.cr#L34" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/grm.cr#L36" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -624,7 +644,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/dbf086a3b5b2a8663619c9650298d7c51f018a5a/src/grm.cr#L38" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/grm.cr#L42" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -640,7 +660,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/dbf086a3b5b2a8663619c9650298d7c51f018a5a/src/grm.cr#L341" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/grm.cr#L186" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -656,7 +676,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/dbf086a3b5b2a8663619c9650298d7c51f018a5a/src/grm.cr#L15" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/grm.cr#L16" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -672,7 +692,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/dbf086a3b5b2a8663619c9650298d7c51f018a5a/src/grm.cr#L42" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/grm.cr#L52" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -688,7 +708,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/dbf086a3b5b2a8663619c9650298d7c51f018a5a/src/grm.cr#L479" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/grm.cr#L260" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -704,23 +724,23 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/dbf086a3b5b2a8663619c9650298d7c51f018a5a/src/grm.cr#L466" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/grm.cr#L253" target="_blank">View source</a>]
         
       </div>
     </div>
   
-    <div class="entry-detail" id="dump_html(*args)-instance-method">
+    <div class="entry-detail" id="dump_html(plot_id)-instance-method">
       <div class="signature">
         
-        def <strong>dump_html</strong>(*args)
+        def <strong>dump_html</strong>(plot_id)
 
-        <a class="method-permalink" href="#dump_html%28%2Aargs%29-instance-method">#</a>
+        <a class="method-permalink" href="#dump_html%28plot_id%29-instance-method">#</a>
       </div>
       
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/dbf086a3b5b2a8663619c9650298d7c51f018a5a/src/grm.cr#L66" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/grm.cr#L72" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -736,7 +756,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/dbf086a3b5b2a8663619c9650298d7c51f018a5a/src/grm.cr#L70" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/grm.cr#L78" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -752,7 +772,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/dbf086a3b5b2a8663619c9650298d7c51f018a5a/src/grm.cr#L58" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/grm.cr#L64" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -768,7 +788,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/dbf086a3b5b2a8663619c9650298d7c51f018a5a/src/grm.cr#L62" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/grm.cr#L68" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -784,7 +804,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/dbf086a3b5b2a8663619c9650298d7c51f018a5a/src/grm.cr#L54" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/grm.cr#L60" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -800,7 +820,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/dbf086a3b5b2a8663619c9650298d7c51f018a5a/src/grm.cr#L514" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/grm.cr#L279" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -816,7 +836,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/dbf086a3b5b2a8663619c9650298d7c51f018a5a/src/grm.cr#L386" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/grm.cr#L210" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -832,7 +852,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/dbf086a3b5b2a8663619c9650298d7c51f018a5a/src/grm.cr#L401" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/grm.cr#L218" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -848,7 +868,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/dbf086a3b5b2a8663619c9650298d7c51f018a5a/src/grm.cr#L527" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/grm.cr#L286" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -864,7 +884,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/dbf086a3b5b2a8663619c9650298d7c51f018a5a/src/grm.cr#L536" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/grm.cr#L291" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -880,7 +900,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/dbf086a3b5b2a8663619c9650298d7c51f018a5a/src/grm.cr#L78" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/grm.cr#L86" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -896,7 +916,23 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/dbf086a3b5b2a8663619c9650298d7c51f018a5a/src/grm.cr#L261" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/grm.cr#L99" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="merge(args:LibGRM::ArgsT)-instance-method">
+      <div class="signature">
+        
+        def <strong>merge</strong>(args : LibGRM::ArgsT)
+
+        <a class="method-permalink" href="#merge%28args%3ALibGRM%3A%3AArgsT%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/grm.cr#L103" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -912,7 +948,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/dbf086a3b5b2a8663619c9650298d7c51f018a5a/src/grm.cr#L277" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/grm.cr#L119" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -928,7 +964,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/dbf086a3b5b2a8663619c9650298d7c51f018a5a/src/grm.cr#L273" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/grm.cr#L115" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -944,7 +980,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/dbf086a3b5b2a8663619c9650298d7c51f018a5a/src/grm.cr#L265" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/grm.cr#L107" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -960,7 +996,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/dbf086a3b5b2a8663619c9650298d7c51f018a5a/src/grm.cr#L269" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/grm.cr#L111" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -981,7 +1017,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/dbf086a3b5b2a8663619c9650298d7c51f018a5a/src/grm.cr#L291" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/grm.cr#L133" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1002,7 +1038,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/dbf086a3b5b2a8663619c9650298d7c51f018a5a/src/grm.cr#L282" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/grm.cr#L124" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1018,7 +1054,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/dbf086a3b5b2a8663619c9650298d7c51f018a5a/src/grm.cr#L286" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/grm.cr#L128" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1034,7 +1070,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/dbf086a3b5b2a8663619c9650298d7c51f018a5a/src/grm.cr#L417" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/grm.cr#L227" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1050,7 +1086,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/dbf086a3b5b2a8663619c9650298d7c51f018a5a/src/grm.cr#L503" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/grm.cr#L273" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1066,7 +1102,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/dbf086a3b5b2a8663619c9650298d7c51f018a5a/src/grm.cr#L492" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/grm.cr#L267" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1082,7 +1118,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/dbf086a3b5b2a8663619c9650298d7c51f018a5a/src/grm.cr#L50" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/grm.cr#L56" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1098,7 +1134,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/dbf086a3b5b2a8663619c9650298d7c51f018a5a/src/grm.cr#L326" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/grm.cr#L178" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1114,7 +1150,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/dbf086a3b5b2a8663619c9650298d7c51f018a5a/src/grm.cr#L434" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/grm.cr#L236" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1130,7 +1166,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/dbf086a3b5b2a8663619c9650298d7c51f018a5a/src/grm.cr#L547" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/grm.cr#L299" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1146,7 +1182,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/dbf086a3b5b2a8663619c9650298d7c51f018a5a/src/grm.cr#L356" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/grm.cr#L194" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1162,7 +1198,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/dbf086a3b5b2a8663619c9650298d7c51f018a5a/src/grm.cr#L371" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/grm.cr#L202" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1178,7 +1214,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/dbf086a3b5b2a8663619c9650298d7c51f018a5a/src/grm.cr#L451" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/grm.cr#L245" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1194,7 +1230,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/dbf086a3b5b2a8663619c9650298d7c51f018a5a/src/grm.cr#L74" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/grm.cr#L82" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1210,7 +1246,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/dbf086a3b5b2a8663619c9650298d7c51f018a5a/src/grm.cr#L560" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/grm.cr#L306" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1226,7 +1262,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/dbf086a3b5b2a8663619c9650298d7c51f018a5a/src/grm.cr#L25" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/grm.cr#L26" target="_blank">View source</a>]
         
       </div>
     </div>
