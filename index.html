@@ -209,18 +209,22 @@
     <use href="#octicon-link"/>
   </svg>
 </a><a href="https://github.com/sciapp/gr/releases">Official release</a> - Linux, Mac, Windows</h4>
-<p>On Linux and macOS, run <code>export GRDIR=&quot;your/path/to/gr&quot;</code>.</p>
 <p>On Windows, extract <code>gr-*-Windows-x86_64-msvc.tar.gz</code> (MSVC) or
-<code>gr-*-Windows-x86_64.tar.gz</code> (MinGW-w64) and set these variables in PowerShell.</p>
-<pre><code class="language-powershell">$env:GRDIR = (Resolve-Path .\gr).Path
-$env:Path = &quot;$env:Path;$env:GRDIR\bin&quot;</code></pre>
+<code>gr-*-Windows-x86_64.tar.gz</code> (MinGW-w64). Keep <code>gr\fonts</code> alongside <code>gr\bin</code>.</p>
+<pre><code class="language-powershell">$gr = (Resolve-Path .\gr).Path
+$env:CRYSTAL_LIBRARY_PATH = &quot;$gr\lib;$(crystal env CRYSTAL_LIBRARY_PATH)&quot;
+$env:Path = &quot;$env:Path;$gr\bin&quot;</code></pre>
 <p>For MinGW-w64, keep <code>ucrt64\bin</code> ahead of GR on <code>PATH</code> to use the MSYS2 runtime DLLs.</p>
+<p>On Linux and macOS, for an unpacked release:</p>
+<pre><code class="language-sh">export GRDIR=/path/to/gr
+export CRYSTAL_LIBRARY_PATH=&quot;$GRDIR/lib:$(crystal env CRYSTAL_LIBRARY_PATH)&quot;
+export LD_LIBRARY_PATH=&quot;$GRDIR/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}&quot; # macOS: use DYLD_LIBRARY_PATH</code></pre>
 <h4><a id="open-suse-build-service-linux" class="anchor" href="#open-suse-build-service-linux">
   <svg class="octicon-link" aria-hidden="true">
     <use href="#octicon-link"/>
   </svg>
 </a><a href="https://software.opensuse.org//download.html?project=science:gr-framework&amp;package=gr">OpenSUSE build service</a> - Linux</h4>
-<p>Set <code>GRDIR</code> : <code>export GRDIR=&quot;/usr/gr&quot;</code></p>
+<p>Use the above settings with <code>GRDIR=/usr/gr</code>.</p>
 <h4><a id="homebrew-mac" class="anchor" href="#homebrew-mac">
   <svg class="octicon-link" aria-hidden="true">
     <use href="#octicon-link"/>
