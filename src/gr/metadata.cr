@@ -1,8 +1,5 @@
+require "../gr_common/config"
 require "./libgr"
-
-{% if flag?(:win32) %}
-  require "c/libloaderapi"
-{% end %}
 
 module GR
   def setmetadata(metadata : String)
@@ -37,8 +34,7 @@ module GR
       CRT = {{ flag?(:msvc) ? "ucrtbase.dll" : "msvcrt.dll" }}
 
       private def self.symbol(name)
-        ok = LibC.GetModuleHandleExW(LibC::GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT, CRT.to_utf16, out handle)
-        raise "Cannot locate #{CRT}" if ok == 0
+        handle = GRCommon::Windows.module_handle(CRT) || raise "Cannot locate #{CRT}"
         address = LibC.GetProcAddress(handle, name)
         raise "Cannot locate #{name} in #{CRT}" if address.null?
         address

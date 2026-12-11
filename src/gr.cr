@@ -33,12 +33,8 @@ module GR
   end
 
   def inqdspsize
-    mwidth = Pointer(Float64).malloc
-    mheight = Pointer(Float64).malloc
-    width = Pointer(Int32).malloc
-    height = Pointer(Int32).malloc
-    LibGR.inqdspsize(mwidth, mheight, width, height)
-    {mwidth.value, mheight.value, width.value, height.value}
+    LibGR.inqdspsize(out mwidth, out mheight, out width, out height)
+    {mwidth, mheight, width, height}
   end
 
   def openws(i0, c, i1)
@@ -112,18 +108,19 @@ module GR
     LibGR.textx(x, y, to_cchar(c), opts)
   end
 
+  private def text_bounds(size, &)
+    tbx = Array.new(size, 0.0)
+    tby = Array.new(size, 0.0)
+    yield tbx, tby
+    {tbx, tby}
+  end
+
   def inqtext(x, y, c)
-    tbx = Pointer(Float64).malloc(4)
-    tby = Pointer(Float64).malloc(4)
-    LibGR.inqtext(x, y, to_cchar(c), tbx, tby)
-    {Array(Float64).new(4) { |i| tbx[i] }, Array(Float64).new(4) { |i| tby[i] }}
+    text_bounds(4) { |tbx, tby| LibGR.inqtext(x, y, to_cchar(c), tbx, tby) }
   end
 
   def inqtextx(x, y, c, opts)
-    tbx = Pointer(Float64).malloc(4)
-    tby = Pointer(Float64).malloc(4)
-    LibGR.inqtextx(x, y, to_cchar(c), opts, tbx, tby)
-    {Array(Float64).new(4) { |i| tbx[i] }, Array(Float64).new(4) { |i| tby[i] }}
+    text_bounds(4) { |tbx, tby| LibGR.inqtextx(x, y, to_cchar(c), opts, tbx, tby) }
   end
 
   def mathtex(x, x1, c)
@@ -135,10 +132,7 @@ module GR
   end
 
   def inqtextext(x, y, c)
-    tbx = Pointer(Float64).malloc(4)
-    tby = Pointer(Float64).malloc(4)
-    LibGR.inqtextext(x, y, to_cchar(c), tbx, tby)
-    {Array(Float64).new(4) { |i| tbx[i] }, Array(Float64).new(4) { |i| tby[i] }}
+    text_bounds(4) { |tbx, tby| LibGR.inqtextext(x, y, to_cchar(c), tbx, tby) }
   end
 
   def surface(xa, xb, xc, i2)
@@ -226,9 +220,8 @@ module GR
   end
 
   def inqlinetype
-    type = Pointer(Int32).malloc
-    LibGR.inqlinetype(type)
-    type.value
+    LibGR.inqlinetype(out type)
+    type
   end
 
   def setlinewidth(width)
@@ -236,9 +229,8 @@ module GR
   end
 
   def inqlinewidth
-    width = Pointer(Float64).malloc
-    LibGR.inqlinewidth(width)
-    width.value
+    LibGR.inqlinewidth(out width)
+    width
   end
 
   def setlinecolorind(color)
@@ -246,9 +238,8 @@ module GR
   end
 
   def inqlinecolorind
-    color = Pointer(Int32).malloc
-    LibGR.inqlinecolorind(color)
-    color.value
+    LibGR.inqlinecolorind(out color)
+    color
   end
 
   def setmarkertype(type)
@@ -256,9 +247,8 @@ module GR
   end
 
   def inqmarkertype
-    type = Pointer(Int32).malloc
-    LibGR.inqmarkertype(type)
-    type.value
+    LibGR.inqmarkertype(out type)
+    type
   end
 
   def setmarkersize(size)
@@ -266,9 +256,8 @@ module GR
   end
 
   def inqmarkersize
-    size = Pointer(Float64).malloc
-    LibGR.inqmarkersize(size)
-    size.value
+    LibGR.inqmarkersize(out size)
+    size
   end
 
   def setmarkercolorind(color)
@@ -276,9 +265,8 @@ module GR
   end
 
   def inqmarkercolorind
-    color = Pointer(Int32).malloc
-    LibGR.inqmarkercolorind(color)
-    color.value
+    LibGR.inqmarkercolorind(out color)
+    color
   end
 
   def settextfontprec(font, precision)
@@ -298,9 +286,8 @@ module GR
   end
 
   def inqtextcolorind
-    color = Pointer(Int32).malloc
-    LibGR.inqtextcolorind(color)
-    color.value
+    LibGR.inqtextcolorind(out color)
+    color
   end
 
   def setcharheight(height)
@@ -312,9 +299,8 @@ module GR
   end
 
   def inqcharheight
-    height = Pointer(Float64).malloc
-    LibGR.inqcharheight(height)
-    height.value
+    LibGR.inqcharheight(out height)
+    height
   end
 
   def setcharup(ux, uy)
@@ -334,9 +320,8 @@ module GR
   end
 
   def inqfillintstyle
-    style = Pointer(Int32).malloc
-    LibGR.inqfillintstyle(style)
-    style.value
+    LibGR.inqfillintstyle(out style)
+    style
   end
 
   def setfillstyle(index)
@@ -344,9 +329,8 @@ module GR
   end
 
   def inqfillstyle
-    index = Pointer(Int32).malloc
-    LibGR.inqfillstyle(index)
-    index.value
+    LibGR.inqfillstyle(out index)
+    index
   end
 
   def setfillcolorind(color)
@@ -354,9 +338,8 @@ module GR
   end
 
   def inqfillcolorind
-    color = Pointer(Int32).malloc
-    LibGR.inqfillcolorind(color)
-    color.value
+    LibGR.inqfillcolorind(out color)
+    color
   end
 
   def setnominalsize(size)
@@ -364,9 +347,8 @@ module GR
   end
 
   def inqnominalsize
-    size = Pointer(Float64).malloc
-    LibGR.inqnominalsize(size)
-    size.value
+    LibGR.inqnominalsize(out size)
+    size
   end
 
   def setcolorrep(index, red, green, blue)
@@ -378,12 +360,8 @@ module GR
   end
 
   def inqwindow
-    xmin = Pointer(Float64).malloc
-    xmax = Pointer(Float64).malloc
-    ymin = Pointer(Float64).malloc
-    ymax = Pointer(Float64).malloc
-    LibGR.inqwindow(xmin, xmax, ymin, ymax)
-    {xmin.value, xmax.value, ymin.value, ymax.value}
+    LibGR.inqwindow(out xmin, out xmax, out ymin, out ymax)
+    {xmin, xmax, ymin, ymax}
   end
 
   def setviewport(xmin, xmax, ymin, ymax)
@@ -391,12 +369,8 @@ module GR
   end
 
   def inqviewport
-    xmin = Pointer(Float64).malloc
-    xmax = Pointer(Float64).malloc
-    ymin = Pointer(Float64).malloc
-    ymax = Pointer(Float64).malloc
-    LibGR.inqviewport(xmin, xmax, ymin, ymax)
-    {xmin.value, xmax.value, ymin.value, ymax.value}
+    LibGR.inqviewport(out xmin, out xmax, out ymin, out ymax)
+    {xmin, xmax, ymin, ymax}
   end
 
   def selntran(transform)
@@ -436,11 +410,8 @@ module GR
   end
 
   def samplelocator
-    x = Pointer(Float64).malloc
-    y = Pointer(Float64).malloc
-    stat = Pointer(Int32).malloc
-    LibGR.samplelocator(x, y, stat)
-    {x.value, y.value, stat.value}
+    LibGR.samplelocator(out x, out y, out stat)
+    {x, y, stat}
   end
 
   def emergencyclosegks
@@ -456,12 +427,8 @@ module GR
   end
 
   def inqspace
-    zmin = Pointer(Float64).malloc
-    zmax = Pointer(Float64).malloc
-    rotation = Pointer(Int32).malloc
-    tilt = Pointer(Int32).malloc
-    LibGR.inqspace(zmin, zmax, rotation, tilt)
-    {zmin.value, zmax.value, rotation.value, tilt.value}
+    LibGR.inqspace(out zmin, out zmax, out rotation, out tilt)
+    {zmin, zmax, rotation, tilt}
   end
 
   def setscale(options)
@@ -469,9 +436,8 @@ module GR
   end
 
   def inqscale
-    options = Pointer(Int32).malloc
-    LibGR.inqscale(options)
-    options.value
+    LibGR.inqscale(out options)
+    options
   end
 
   def setscientificformat(format_option)
@@ -540,9 +506,8 @@ module GR
   end
 
   def inqcolormap
-    index = Pointer(Int32).malloc
-    LibGR.inqcolormap(index)
-    index.value
+    LibGR.inqcolormap(out index)
+    index
   end
 
   def setcolormapfromrgb(r, g, b, x = nil)
@@ -552,10 +517,8 @@ module GR
   end
 
   def inqcolormapinds
-    start_index = Pointer(Int32).malloc
-    end_index = Pointer(Int32).malloc
-    LibGR.inqcolormapinds(start_index, end_index)
-    {start_index.value, end_index.value}
+    LibGR.inqcolormapinds(out start_index, out end_index)
+    {start_index, end_index}
   end
 
   def colorbar
@@ -563,9 +526,8 @@ module GR
   end
 
   def inqcolor(color)
-    rgb = Pointer(Int32).malloc
-    LibGR.inqcolor(color, rgb)
-    rgb.value
+    LibGR.inqcolor(color, out rgb)
+    rgb
   end
 
   def inqcolorfromrgb(red, green, blue)
@@ -588,11 +550,8 @@ module GR
   end
 
   def hsvtorgb(h, s, v)
-    r = Pointer(Float64).malloc
-    g = Pointer(Float64).malloc
-    b = Pointer(Float64).malloc
-    LibGR.hsvtorgb(h, s, v, r, g, b)
-    {r.value, g.value, b.value}
+    LibGR.hsvtorgb(h, s, v, out r, out g, out b)
+    {r, g, b}
   end
 
   def tick(amin, amax)
@@ -604,21 +563,15 @@ module GR
   end
 
   def adjustlimits(amin, amax)
-    amin_ptr = Pointer(Float64).malloc
-    amax_ptr = Pointer(Float64).malloc
-    amin_ptr.value = amin
-    amax_ptr.value = amax
-    LibGR.adjustlimits(amin_ptr, amax_ptr)
-    {amin_ptr.value, amax_ptr.value}
+    new_amin, new_amax = amin.to_f64, amax.to_f64
+    LibGR.adjustlimits(pointerof(new_amin), pointerof(new_amax))
+    {new_amin, new_amax}
   end
 
   def adjustrange(amin, amax)
-    amin_ptr = Pointer(Float64).malloc
-    amax_ptr = Pointer(Float64).malloc
-    amin_ptr.value = amin
-    amax_ptr.value = amax
-    LibGR.adjustrange(amin_ptr, amax_ptr)
-    {amin_ptr.value, amax_ptr.value}
+    new_amin, new_amax = amin.to_f64, amax.to_f64
+    LibGR.adjustrange(pointerof(new_amin), pointerof(new_amax))
+    {new_amin, new_amax}
   end
 
   def beginprint(pathname)
@@ -634,32 +587,21 @@ module GR
   end
 
   def ndctowc(x, y)
-    x_ptr = Pointer(Float64).malloc
-    y_ptr = Pointer(Float64).malloc
-    x_ptr.value = x
-    y_ptr.value = y
-    LibGR.ndctowc(x_ptr, y_ptr)
-    {x_ptr.value, y_ptr.value}
+    new_x, new_y = x.to_f64, y.to_f64
+    LibGR.ndctowc(pointerof(new_x), pointerof(new_y))
+    {new_x, new_y}
   end
 
   def wctondc(x, y)
-    x_ptr = Pointer(Float64).malloc
-    y_ptr = Pointer(Float64).malloc
-    x_ptr.value = x
-    y_ptr.value = y
-    LibGR.wctondc(x_ptr, y_ptr)
-    {x_ptr.value, y_ptr.value}
+    new_x, new_y = x.to_f64, y.to_f64
+    LibGR.wctondc(pointerof(new_x), pointerof(new_y))
+    {new_x, new_y}
   end
 
   def wc3towc(x, y, z)
-    x_ptr = Pointer(Float64).malloc
-    y_ptr = Pointer(Float64).malloc
-    z_ptr = Pointer(Float64).malloc
-    x_ptr.value = x
-    y_ptr.value = y
-    z_ptr.value = z
-    LibGR.wc3towc(x_ptr, y_ptr, z_ptr)
-    {x_ptr.value, y_ptr.value, z_ptr.value}
+    new_x, new_y, new_z = x.to_f64, y.to_f64, z.to_f64
+    LibGR.wc3towc(pointerof(new_x), pointerof(new_y), pointerof(new_z))
+    {new_x, new_y, new_z}
   end
 
   def drawrect(xmin, xmax, ymin, ymax)
@@ -730,9 +672,8 @@ module GR
   end
 
   def inqtransparency
-    alpha = Pointer(Float64).malloc
-    LibGR.inqtransparency(alpha)
-    alpha.value
+    LibGR.inqtransparency(out alpha)
+    alpha
   end
 
   def setcoordxform(mat)
@@ -769,10 +710,7 @@ module GR
   end
 
   def inqmathtex(x, y, c)
-    tbx = Pointer(Float64).malloc(4)
-    tby = Pointer(Float64).malloc(4)
-    LibGR.inqmathtex(x, y, to_cchar(c), tbx, tby)
-    {Array(Float64).new(4) { |i| tbx[i] }, Array(Float64).new(4) { |i| tby[i] }}
+    text_bounds(4) { |tbx, tby| LibGR.inqmathtex(x, y, to_cchar(c), tbx, tby) }
   end
 
   def mathtex3d(x, y, z, c, axis)
@@ -780,17 +718,12 @@ module GR
   end
 
   def inqmathtex3d(x, y, z, c, axis)
-    tbx = Pointer(Float64).malloc(4)
-    tby = Pointer(Float64).malloc(4)
-    tbz = Pointer(Float64).malloc(4)
-    tby2 = Pointer(Float64).malloc(4)
+    tbx = Array.new(4, 0.0)
+    tby = Array.new(4, 0.0)
+    tbz = Array.new(4, 0.0)
+    tby2 = Array.new(4, 0.0)
     LibGR.inqmathtex3d(x, y, z, to_cchar(c), axis, tbx, tby, tbz, tby2)
-    {
-      Array(Float64).new(4) { |i| tbx[i] },
-      Array(Float64).new(4) { |i| tby[i] },
-      Array(Float64).new(4) { |i| tbz[i] },
-      Array(Float64).new(4) { |i| tby2[i] },
-    }
+    {tbx, tby, tbz, tby2}
   end
 
   def beginselection(index, type)
@@ -810,12 +743,8 @@ module GR
   end
 
   def inqbbox
-    xmin = Pointer(Float64).malloc
-    xmax = Pointer(Float64).malloc
-    ymin = Pointer(Float64).malloc
-    ymax = Pointer(Float64).malloc
-    LibGR.inqbbox(xmin, xmax, ymin, ymax)
-    {xmin.value, xmax.value, ymin.value, ymax.value}
+    LibGR.inqbbox(out xmin, out xmax, out ymin, out ymax)
+    {xmin, xmax, ymin, ymax}
   end
 
   def setbackground(xmin, xmax, ymin, ymax)
@@ -936,12 +865,8 @@ module GR
   end
 
   def panzoom(x, y, zoom, angle)
-    xmin = Pointer(Float64).malloc
-    xmax = Pointer(Float64).malloc
-    ymin = Pointer(Float64).malloc
-    ymax = Pointer(Float64).malloc
-    LibGR.panzoom(x, y, zoom, angle, xmin, xmax, ymin, ymax)
-    {xmin.value, xmax.value, ymin.value, ymax.value}
+    LibGR.panzoom(x, y, zoom, angle, out xmin, out xmax, out ymin, out ymax)
+    {xmin, xmax, ymin, ymax}
   end
 
   def setresamplemethod(flag)
@@ -949,9 +874,8 @@ module GR
   end
 
   def inqresamplemethod
-    flag = Pointer(UInt32).malloc
-    LibGR.inqresamplemethod(flag)
-    flag.value
+    LibGR.inqresamplemethod(out flag)
+    flag
   end
 
   def setborderwidth(width)
@@ -959,9 +883,8 @@ module GR
   end
 
   def inqborderwidth
-    width = Pointer(Float64).malloc
-    LibGR.inqborderwidth(width)
-    width.value
+    LibGR.inqborderwidth(out width)
+    width
   end
 
   def setbordercolorind(color)
@@ -969,9 +892,8 @@ module GR
   end
 
   def inqbordercolorind
-    color = Pointer(Int32).malloc
-    LibGR.inqbordercolorind(color)
-    color.value
+    LibGR.inqbordercolorind(out color)
+    color
   end
 
   def selectclipxform(transform)
@@ -979,16 +901,14 @@ module GR
   end
 
   def inqclipxform
-    transform = Pointer(Int32).malloc
-    LibGR.inqclipxform(transform)
-    transform.value
+    LibGR.inqclipxform(out transform)
+    transform
   end
 
   def inqclip
-    indicator = Pointer(Int32).malloc
-    rectangle = Pointer(Float64).malloc(4)
-    LibGR.inqclip(indicator, rectangle)
-    {indicator.value, Array(Float64).new(4) { |i| rectangle[i] }}
+    rectangle = Array.new(4, 0.0)
+    LibGR.inqclip(out indicator, rectangle)
+    {indicator, rectangle}
   end
 
   def setprojectiontype(type)
@@ -996,9 +916,8 @@ module GR
   end
 
   def inqprojectiontype
-    type = Pointer(Int32).malloc
-    LibGR.inqprojectiontype(type)
-    type.value
+    LibGR.inqprojectiontype(out type)
+    type
   end
 
   def setperspectiveprojection(near_plane, far_plane, fov)
@@ -1006,11 +925,8 @@ module GR
   end
 
   def inqperspectiveprojection
-    near_plane = Pointer(Float64).malloc
-    far_plane = Pointer(Float64).malloc
-    fov = Pointer(Float64).malloc
-    LibGR.inqperspectiveprojection(near_plane, far_plane, fov)
-    {near_plane.value, far_plane.value, fov.value}
+    LibGR.inqperspectiveprojection(out near_plane, out far_plane, out fov)
+    {near_plane, far_plane, fov}
   end
 
   def settransformationparameters(a0, a1, a2, a3, a4, a5, a6, a7, a8)
@@ -1018,17 +934,9 @@ module GR
   end
 
   def inqtransformationparameters
-    a0 = Pointer(Float64).malloc
-    a1 = Pointer(Float64).malloc
-    a2 = Pointer(Float64).malloc
-    a3 = Pointer(Float64).malloc
-    a4 = Pointer(Float64).malloc
-    a5 = Pointer(Float64).malloc
-    a6 = Pointer(Float64).malloc
-    a7 = Pointer(Float64).malloc
-    a8 = Pointer(Float64).malloc
-    LibGR.inqtransformationparameters(a0, a1, a2, a3, a4, a5, a6, a7, a8)
-    {a0.value, a1.value, a2.value, a3.value, a4.value, a5.value, a6.value, a7.value, a8.value}
+    LibGR.inqtransformationparameters(out camera_x, out camera_y, out camera_z,
+      out up_x, out up_y, out up_z, out focus_x, out focus_y, out focus_z)
+    {camera_x, camera_y, camera_z, up_x, up_y, up_z, focus_x, focus_y, focus_z}
   end
 
   def setorthographicprojection(left, right, bottom, top, near_plane, far_plane)
@@ -1036,14 +944,8 @@ module GR
   end
 
   def inqorthographicprojection
-    left = Pointer(Float64).malloc
-    right = Pointer(Float64).malloc
-    bottom = Pointer(Float64).malloc
-    top = Pointer(Float64).malloc
-    near_plane = Pointer(Float64).malloc
-    far_plane = Pointer(Float64).malloc
-    LibGR.inqorthographicprojection(left, right, bottom, top, near_plane, far_plane)
-    {left.value, right.value, bottom.value, top.value, near_plane.value, far_plane.value}
+    LibGR.inqorthographicprojection(out left, out right, out bottom, out top, out near_plane, out far_plane)
+    {left, right, bottom, top, near_plane, far_plane}
   end
 
   def camerainteraction(rotate_x, rotate_y, rotate_z, zoom)
@@ -1055,14 +957,8 @@ module GR
   end
 
   def inqwindow3d
-    xmin = Pointer(Float64).malloc
-    xmax = Pointer(Float64).malloc
-    ymin = Pointer(Float64).malloc
-    ymax = Pointer(Float64).malloc
-    zmin = Pointer(Float64).malloc
-    zmax = Pointer(Float64).malloc
-    LibGR.inqwindow3d(xmin, xmax, ymin, ymax, zmin, zmax)
-    {xmin.value, xmax.value, ymin.value, ymax.value, zmin.value, zmax.value}
+    LibGR.inqwindow3d(out xmin, out xmax, out ymin, out ymax, out zmin, out zmax)
+    {xmin, xmax, ymin, ymax, zmin, zmax}
   end
 
   def setscalefactors3d(x_axis_scale, y_axis_scale, z_axis_scale)
@@ -1070,11 +966,8 @@ module GR
   end
 
   def inqscalefactors3d
-    x_axis_scale = Pointer(Float64).malloc
-    y_axis_scale = Pointer(Float64).malloc
-    z_axis_scale = Pointer(Float64).malloc
-    LibGR.inqscalefactors3d(x_axis_scale, y_axis_scale, z_axis_scale)
-    {x_axis_scale.value, y_axis_scale.value, z_axis_scale.value}
+    LibGR.inqscalefactors3d(out x_axis_scale, out y_axis_scale, out z_axis_scale)
+    {x_axis_scale, y_axis_scale, z_axis_scale}
   end
 
   def setspace3d(phi, theta, fov, camera_distance)
@@ -1082,13 +975,8 @@ module GR
   end
 
   def inqspace3d
-    rotation = Pointer(Int32).malloc
-    phi = Pointer(Float64).malloc
-    theta = Pointer(Float64).malloc
-    fov = Pointer(Float64).malloc
-    camera_distance = Pointer(Float64).malloc
-    LibGR.inqspace3d(rotation, phi, theta, fov, camera_distance)
-    {rotation.value, phi.value, theta.value, fov.value, camera_distance.value}
+    LibGR.inqspace3d(out rotation, out phi, out theta, out fov, out camera_distance)
+    {rotation, phi, theta, fov, camera_distance}
   end
 
   def text3d(x, y, z, c, axis)
@@ -1096,10 +984,7 @@ module GR
   end
 
   def inqtext3d(x, y, z, c, axis)
-    tbx = Pointer(Float64).malloc(16)
-    tby = Pointer(Float64).malloc(16)
-    LibGR.inqtext3d(x, y, z, to_cchar(c), axis, tbx, tby)
-    {Array(Float64).new(16) { |i| tbx[i] }, Array(Float64).new(16) { |i| tby[i] }}
+    text_bounds(16) { |tbx, tby| LibGR.inqtext3d(x, y, z, to_cchar(c), axis, tbx, tby) }
   end
 
   def settextencoding(encoding)
@@ -1107,15 +992,13 @@ module GR
   end
 
   def inqtextencoding
-    encoding = Pointer(Int32).malloc
-    LibGR.inqtextencoding(encoding)
-    encoding.value
+    LibGR.inqtextencoding(out encoding)
+    encoding
   end
 
   def loadfont(filename)
-    font_index = Pointer(Int32).malloc
-    LibGR.loadfont(to_cchar(filename), font_index)
-    font_index.value
+    LibGR.loadfont(to_cchar(filename), out font_index)
+    font_index
   end
 
   def setthreadnumber(num)
@@ -1140,11 +1023,8 @@ module GR
   end
 
   def inqvpsize
-    width = Pointer(Int32).malloc
-    height = Pointer(Int32).malloc
-    device_pixel_ratio = Pointer(Float64).malloc
-    LibGR.inqvpsize(width, height, device_pixel_ratio)
-    {width.value, height.value, device_pixel_ratio.value}
+    LibGR.inqvpsize(out width, out height, out device_pixel_ratio)
+    {width, height, device_pixel_ratio}
   end
 
   def polygonmesh3d(x, y, z, faces, colors)
@@ -1157,9 +1037,8 @@ module GR
   end
 
   def inqmathfont
-    font = Pointer(Int32).malloc
-    LibGR.inqmathfont(font)
-    font.value
+    LibGR.inqmathfont(out font)
+    font
   end
 
   def setclipregion(region)
@@ -1167,9 +1046,8 @@ module GR
   end
 
   def inqclipregion
-    region = Pointer(Int32).malloc
-    LibGR.inqclipregion(region)
-    region.value
+    LibGR.inqclipregion(out region)
+    region
   end
 
   def setclipsector(start_angle, end_angle)
@@ -1177,10 +1055,8 @@ module GR
   end
 
   def inqclipsector
-    start_angle = Pointer(Float64).malloc
-    end_angle = Pointer(Float64).malloc
-    LibGR.inqclipsector(start_angle, end_angle)
-    {start_angle.value, end_angle.value}
+    LibGR.inqclipsector(out start_angle, out end_angle)
+    {start_angle, end_angle}
   end
 
   def settextoffset(xoff, yoff)

@@ -1,6 +1,24 @@
 require "./spec_helper"
 
 describe GR do
+  it "round-trips coordinates through the current window and viewport" do
+    GR.savestate
+    begin
+      GR.setwindow(-2.0, 2.0, 0.0, 10.0)
+      GR.setviewport(0.1, 0.9, 0.2, 0.8)
+      GR.inqwindow.should eq({-2.0, 2.0, 0.0, 10.0})
+      GR.inqviewport.should eq({0.1, 0.9, 0.2, 0.8})
+      x, y = GR.wctondc(1.0, 5.0)
+      x.should be_close(0.7, 1e-10)
+      y.should be_close(0.5, 1e-10)
+      wx, wy = GR.ndctowc(x, y)
+      wx.should be_close(1.0, 1e-10)
+      wy.should be_close(5.0, 1e-10)
+    ensure
+      GR.restorestate
+    end
+  end
+
   it "returns the nearest color index and distance, respecting exclusions and the distance limit" do
     index, distance = GR.inqnearestcolorfromrgb(1.0, 0.0, 0.0)
     index.should be >= 0
