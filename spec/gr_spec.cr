@@ -94,6 +94,18 @@ describe GR do
     String.new(GR.to_cchar("日本語.png")).should eq("日本語.png")
   end
 
+  it "measures text using the bundled math font" do
+    GR.savestate
+    begin
+      GR.settextfontprec(GR::DEFAULT_MATH_FONT, 3)
+      x, y = GR.inqtext(0.0, 0.0, "π")
+      x.max.should be > x.min
+      y.max.should be > y.min
+    ensure
+      GR.restorestate
+    end
+  end
+
   it "writes a polyline to a PNG file" do
     expect_png do |path|
       GR.beginprint(path)

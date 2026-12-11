@@ -1,12 +1,8 @@
 module GRM
   {% if flag?(:msvc) %}
-    @[Link({{ env("GRDIR") ? env("GRDIR") + "/lib/libGRM" : "libGRM" }})]
-  {% elsif flag?(:win32) %}
-    @[Link("GRM", ldflags: {{ env("GRDIR") ? "-L\"" + env("GRDIR") + "/lib\"" : "" }})]
-  {% elsif env("GRDIR") %}
-    @[Link(ldflags: "-L `echo $GRDIR/lib` -lGRM -Wl,-rpath,`echo $GRDIR/lib`")]
+    @[Link("libGRM")]
   {% else %}
-    @[Link("grm")]
+    @[Link("GRM", pkg_config: "grm")]
   {% end %}
   lib LibGRM
     # Type definitions

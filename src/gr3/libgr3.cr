@@ -1,12 +1,8 @@
 module GR3
   {% if flag?(:msvc) %}
-    @[Link({{ env("GRDIR") ? env("GRDIR") + "/lib/libGR3" : "libGR3" }})]
-  {% elsif flag?(:win32) %}
-    @[Link("GR3", ldflags: {{ env("GRDIR") ? "-L\"" + env("GRDIR") + "/lib\"" : "" }})]
-  {% elsif env("GRDIR") %}
-    @[Link(ldflags: "-L `echo $GRDIR/lib` -lGR3 -Wl,-rpath,`echo $GRDIR/lib`")]
+    @[Link("libGR3")]
   {% else %}
-    @[Link("gr3")]
+    @[Link("GR3", pkg_config: "gr3")]
   {% end %}
   lib LibGR3
     # Type aliases

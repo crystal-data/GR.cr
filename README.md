@@ -16,21 +16,28 @@ GR.cr has been forked from [gr-crystal](https://github.com/jmakino/gr-crystal) b
 
 #### [Official release](https://github.com/sciapp/gr/releases) - Linux, Mac, Windows
 
-On Linux and macOS, run `export GRDIR="your/path/to/gr"`.
-
 On Windows, extract `gr-*-Windows-x86_64-msvc.tar.gz` (MSVC) or
-`gr-*-Windows-x86_64.tar.gz` (MinGW-w64) and set these variables in PowerShell.
+`gr-*-Windows-x86_64.tar.gz` (MinGW-w64). Keep `gr\fonts` alongside `gr\bin`.
 
 ```powershell
-$env:GRDIR = (Resolve-Path .\gr).Path
-$env:Path = "$env:Path;$env:GRDIR\bin"
+$gr = (Resolve-Path .\gr).Path
+$env:CRYSTAL_LIBRARY_PATH = "$gr\lib;$(crystal env CRYSTAL_LIBRARY_PATH)"
+$env:Path = "$env:Path;$gr\bin"
 ```
 
 For MinGW-w64, keep `ucrt64\bin` ahead of GR on `PATH` to use the MSYS2 runtime DLLs.
 
+On Linux and macOS, for an unpacked release:
+
+```sh
+export GRDIR=/path/to/gr
+export CRYSTAL_LIBRARY_PATH="$GRDIR/lib:$(crystal env CRYSTAL_LIBRARY_PATH)"
+export LD_LIBRARY_PATH="$GRDIR/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" # macOS: use DYLD_LIBRARY_PATH
+```
+
 #### [OpenSUSE build service](https://software.opensuse.org//download.html?project=science%3Agr-framework&package=gr) - Linux
 
-Set `GRDIR` : `export GRDIR="/usr/gr"`
+Use the above settings with `GRDIR=/usr/gr`.
 
 #### [Homebrew](https://formulae.brew.sh/formula/libgr) - Mac
 

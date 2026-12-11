@@ -1,12 +1,8 @@
 module GR
   {% if flag?(:msvc) %}
-    @[Link({{ env("GRDIR") ? env("GRDIR") + "/lib/libGR" : "libGR" }})]
-  {% elsif flag?(:win32) %}
-    @[Link("GR", ldflags: {{ env("GRDIR") ? "-L\"" + env("GRDIR") + "/lib\"" : "" }})]
-  {% elsif env("GRDIR") %}
-    @[Link(ldflags: "-L `echo $GRDIR/lib` -lGR -Wl,-rpath,`echo $GRDIR/lib`")]
+    @[Link("libGR")]
   {% else %}
-    @[Link("gr")]
+    @[Link("GR", pkg_config: "gr")]
   {% end %}
   lib LibGR
     # Structures

@@ -47,22 +47,21 @@ jobs:
             throw "GR archive checksum mismatch"
           }
           tar -xzf $asset.name -C $env:RUNNER_TEMP
-          $grdir = Join-Path $env:RUNNER_TEMP gr
-          "GRDIR=$grdir" >> $env:GITHUB_ENV
-          if ($IsWindows) { "$grdir\bin" >> $env:GITHUB_PATH }
+          if ($IsWindows) { "$env:RUNNER_TEMP\gr\bin" >> $env:GITHUB_PATH }
       - name: Add UCRT64 tools to PATH
         if: matrix.mingw
         run: |
           "${{ steps.msys2.outputs.msys2-location }}\ucrt64\bin" >> $env:GITHUB_PATH
       - run: shards install
       - name: Run tests
+        shell: pwsh
         env:
           QT_QPA_PLATFORM: offscreen
-        run: crystal spec
-      - name: Test library search without GRDIR (windows)
-        if: ${{ matrix.os == 'windows' }}
-        shell: pwsh
         run: |
-          $env:CRYSTAL_LIBRARY_PATH = "$env:GRDIR\lib;$(crystal env CRYSTAL_LIBRARY_PATH)"
-          Remove-Item Env:GRDIR
+          $gr = Join-Path $env:RUNNER_TEMP gr
+          $lib = Join-Path $gr lib
+          $env:CRYSTAL_LIBRARY_PATH = "$lib$([IO.Path]::PathSeparator)$(crystal env CRYSTAL_LIBRARY_PATH)"
+          if (!$IsWindows) { $env:GRDIR = $gr }
+          if ($IsLinux) { $env:LD_LIBRARY_PATH = $lib }
+          if ($IsMacOS) { $env:DYLD_LIBRARY_PATH = $lib }
           crystal spec
