@@ -36,7 +36,7 @@ module GRM
     end
 
     # File type for compatibility - treated as opaque pointer
-    type File = Void*
+    alias File = Void
 
     # Layout types
     type GridT = Void*
@@ -95,7 +95,7 @@ module GRM
       int_lim_high : LibC::Double
     end
 
-    type EventCallbackT = (EventT* -> Void)
+    alias EventCallbackT = (EventT* -> Void)
 
     struct TooltipInfoT
       x : LibC::Double
@@ -105,6 +105,7 @@ module GRM
       x_label : LibC::Char*
       y_label : LibC::Char*
       label : LibC::Char*
+      x_time : LibC::Char*
     end
 
     struct AccumulatedTooltipInfoT
@@ -115,6 +116,7 @@ module GRM
       y_px : LibC::Int
       x_label : LibC::Char*
       y_labels : LibC::Char**
+      x_time : LibC::Char*
     end
 
     enum ErrorT
@@ -181,6 +183,7 @@ module GRM
       GrmErrorLayoutComponentLengthMismatch       = 60
       GrmErrorTmpDirCreation                      = 61
       GrmErrorNotImplemented                      = 62
+      GrmErrorDatareaderUnknownFiletype           = 63
     end
 
     # https://github.com/sciapp/gr/blob/master/lib/grm/include/grm/args.h
@@ -202,7 +205,9 @@ module GRM
     fun base64_encode = grm_base64_encode(dst : LibC::Char*, src : LibC::Char*, src_len : LibC::SizeT, was_successful : LibC::Int*) : LibC::Char*
 
     # https://github.com/sciapp/gr/blob/master/lib/grm/include/grm/util.h
-    fun get_stdout = grm_get_stdout : File*
+    {% if flag?(:emscripten) %}
+      fun get_stdout = grm_get_stdout : File*
+    {% end %}
 
     # https://github.com/sciapp/gr/blob/master/lib/grm/include/grm/dump.h
     fun dump = grm_dump(args : ArgsT, f : File*)

@@ -57,14 +57,45 @@ module GR
       priv : HexbinPassPrivT*
     end
 
-    # Type aliases
-    alias KernelF = Void* # Function pointer type
-    alias RadiusF = Void* # Function pointer type
+    struct FormatReferenceT
+      scientific : LibC::Int
+      decimal_digits : LibC::Int
+    end
+
+    struct TickT
+      value : LibC::Double
+      is_major : LibC::Int
+    end
+
+    struct TickLabelT
+      tick : LibC::Double
+      label : LibC::Char*
+      width : LibC::Double
+    end
+
+    struct AxisT
+      spec : LibC::Char*
+      min : LibC::Double
+      max : LibC::Double
+      tick : LibC::Double
+      org : LibC::Double
+      position : LibC::Double
+      major_count : LibC::Int
+      num_ticks : LibC::Int
+      ticks : TickT*
+      tick_size : LibC::Double
+      num_tick_labels : LibC::Int
+      tick_labels : TickLabelT*
+      label_position : LibC::Double
+      draw_axis_line : LibC::Int
+      label_orientation : LibC::Int
+    end
+
+    alias KernelF = (DataPoint3dT*, Void*, Point3dT*, Point3dT* -> LibC::Double)
+    alias RadiusF = (DataPoint3dT*, Void* -> LibC::Double)
     alias Interp2MethodT = LibC::Int
-    alias AxisT = Void*
-    alias FormatReferenceT = Void*
-    alias CpubasedvolumePassPrivT = Void*
-    alias HexbinPassPrivT = Void*
+    alias CpubasedvolumePassPrivT = Void
+    alias HexbinPassPrivT = Void
 
     # Basic GKS functions
     fun initgr = gr_initgr
@@ -170,8 +201,8 @@ module GR
     # Axes and grid functions
     fun axes = gr_axes(x_tick : LibC::Double, y_tick : LibC::Double, x_org : LibC::Double, y_org : LibC::Double, major_x : LibC::Int, major_y : LibC::Int, tick_size : LibC::Double)
     fun axeslbl = gr_axeslbl(x_tick : LibC::Double, y_tick : LibC::Double, x_org : LibC::Double, y_org : LibC::Double, major_x : LibC::Int, major_y : LibC::Int, tick_size : LibC::Double, fpx : (LibC::Double, LibC::Double, LibC::Char*, LibC::Double -> Void), fpy : (LibC::Double, LibC::Double, LibC::Char*, LibC::Double -> Void))
-    fun axis = gr_axis(which : LibC::Char, axis : AxisT*)
-    fun drawaxis = gr_drawaxis(which : LibC::Char, axis : AxisT*)
+    fun axis = gr_axis(spec : LibC::Char*, axis : AxisT*)
+    fun drawaxis = gr_drawaxis(axis : AxisT*)
     fun drawaxes = gr_drawaxes(x_axis : AxisT*, y_axis : AxisT*, options : LibC::Int)
     fun freeaxis = gr_freeaxis(axis : AxisT*)
     fun grid = gr_grid(x_tick : LibC::Double, y_tick : LibC::Double, x_org : LibC::Double, y_org : LibC::Double, major_x : LibC::Int, major_y : LibC::Int)
@@ -201,7 +232,10 @@ module GR
     fun inqcolormapinds = gr_inqcolormapinds(start : LibC::Int*, end : LibC::Int*)
     fun colorbar = gr_colorbar
     fun inqcolor = gr_inqcolor(color : LibC::Int, rgb : LibC::Int*)
+    fun inqnearestcolorfromrgb = gr_inqnearestcolorfromrgb(red : LibC::Double, green : LibC::Double, blue : LibC::Double, excluded_range_min : LibC::Int, excluded_range_max : LibC::Int, distance_max : LibC::Double, distance : LibC::Double*) : LibC::Int
     fun inqcolorfromrgb = gr_inqcolorfromrgb(red : LibC::Double, green : LibC::Double, blue : LibC::Double) : LibC::Int
+    fun setcolorlimits = gr_setcolorlimits(min : LibC::Double, max : LibC::Double)
+    fun inqcolorlimits = gr_inqcolorlimits(min : LibC::Double*, max : LibC::Double*)
     fun hsvtorgb = gr_hsvtorgb(h : LibC::Double, s : LibC::Double, v : LibC::Double, r : LibC::Double*, g : LibC::Double*, b : LibC::Double*)
 
     # Utility functions
@@ -214,6 +248,10 @@ module GR
     fun beginprint = gr_beginprint(pathname : LibC::Char*)
     fun beginprintext = gr_beginprintext(pathname : LibC::Char*, mode : LibC::Char*, fmt : LibC::Char*, orientation : LibC::Char*)
     fun endprint = gr_endprint
+    fun setmetadata = gr_setmetadata(metadata : LibC::Char*)
+    # GR 0.73.29 closes the file twice in gr_getmetadata. Use GR.getmetadata instead.
+    fun getmetadata = gr_getmetadata(path : LibC::Char*) : LibC::Char*
+    fun getmetadatafromstream = gr_getmetadatafromstream(fp : Void*) : LibC::Char*
 
     # Coordinate transformation
     fun ndctowc = gr_ndctowc(x : LibC::Double*, y : LibC::Double*)
@@ -270,7 +308,7 @@ module GR
     fun inqbbox = gr_inqbbox(xmin : LibC::Double*, xmax : LibC::Double*, ymin : LibC::Double*, ymax : LibC::Double*)
 
     # Background
-    fun setbackground = gr_setbackground(red : LibC::Double, green : LibC::Double, blue : LibC::Double, alpha : LibC::Double)
+    fun setbackground = gr_setbackground(xmin : LibC::Double, xmax : LibC::Double, ymin : LibC::Double, ymax : LibC::Double)
     fun clearbackground = gr_clearbackground
 
     # System information
@@ -364,7 +402,7 @@ module GR
     fun setpicturesizeforvolume = gr_setpicturesizeforvolume(width : LibC::Int, height : LibC::Int)
     fun setvolumebordercalculation = gr_setvolumebordercalculation(flag : LibC::Int)
     fun setapproximativecalculation = gr_setapproximativecalculation(flag : LibC::Int)
-    fun inqvolumeflags = gr_inqvolumeflags(width : LibC::Int*, height : LibC::Int*, border : LibC::Int*, approximation : LibC::Int*, thread_num : LibC::Int*)
+    fun inqvolumeflags = gr_inqvolumeflags(border : LibC::Int*, max_threads : LibC::Int*, picture_width : LibC::Int*, picture_height : LibC::Int*, approximative_calculation : LibC::Int*)
 
     # Volume rendering
     fun cpubasedvolume = gr_cpubasedvolume(nx : LibC::Int, ny : LibC::Int, nz : LibC::Int, data : LibC::Double*, algorithm : LibC::Int, dmin : LibC::Double*, dmax : LibC::Double*, x : LibC::Double*, y : LibC::Double*)
@@ -377,7 +415,7 @@ module GR
     fun polygonmesh3d = gr_polygonmesh3d(npoints : LibC::Int, x : LibC::Double*, y : LibC::Double*, z : LibC::Double*, nfaces : LibC::Int, faces : LibC::Int*, colors : LibC::Int*)
 
     # Volume rendering with custom kernels
-    fun volume_nogrid = gr_volume_nogrid(n : LibC::ULong, points : DataPoint3dT*, extra_data : Void*, algorithm : LibC::Int, kernel : KernelF, dmin : LibC::Double*, dmax : LibC::Double*, max_threads : LibC::Double, radius : RadiusF)
+    fun volume_nogrid = gr_volume_nogrid(n : LibC::ULong, points : DataPoint3dT*, extra_data : Void*, algorithm : LibC::Int, kernel : KernelF, dmin : LibC::Double*, dmax : LibC::Double*, radius : LibC::Double, radius_callback : RadiusF)
     fun volume_interp_tri_linear_init = gr_volume_interp_tri_linear_init(x_extent : LibC::Double, y_extent : LibC::Double, z_extent : LibC::Double)
     fun volume_interp_gauss_init = gr_volume_interp_gauss_init(c : LibC::Double, sigma : LibC::Double*)
     fun volume_interp_tri_linear = gr_volume_interp_tri_linear(points : DataPoint3dT*, extra_data : Void*, grid_point : Point3dT*, extent : Point3dT*) : LibC::Double

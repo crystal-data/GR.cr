@@ -55,6 +55,10 @@ module GRM
     with_error_check("finalize") { LibGRM.finalize }
   end
 
+  def export(path, export_xml : Bool)
+    export(path, export_xml ? 1 : 0)
+  end
+
   def export(path, export_xml = 0)
     with_error_check("export") { LibGRM.export(path, export_xml) }
   end

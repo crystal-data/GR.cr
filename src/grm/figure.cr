@@ -83,7 +83,7 @@ module GRM
       self
     end
 
-    def save(path : String)
+    def save(path : String, *, export_xml : Bool = false)
       return self if @plots.empty?
 
       # Only render if dirty or not created yet
@@ -91,7 +91,7 @@ module GRM
 
       # At this point, @created is true (figure exists in GRM)
       GRM.with_error_check("switch") { LibGRM.switch(@plot_id) } # Safe to switch to existing figure
-      GRM.export(path)
+      GRM.export(path, export_xml)
       self
     end
 

@@ -328,11 +328,14 @@ module GRM
       self
     end
 
-    def save(path : String)
+    def save(path : String, *, export_xml : Bool = false)
       args = build_args
-      GRM.with_error_check("plot") { LibGRM.plot(args) }
-      GRM.export(path)
-      GRM.with_error_check("args_delete") { LibGRM.args_delete(args) }
+      begin
+        GRM.with_error_check("plot") { LibGRM.plot(args) }
+        GRM.export(path, export_xml)
+      ensure
+        GRM.args_delete(args)
+      end
       self
     end
 

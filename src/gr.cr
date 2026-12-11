@@ -1,10 +1,16 @@
 require "./gr_common/config.cr"
+require "./gr/constants"
 require "./gr/libgr"
+require "./gr/metadata"
 require "./gr_common/utils"
 
 module GR
   include GRCommon::Utils
   extend self
+
+  def debug
+    LibGR.debug
+  end
 
   def initgr
     LibGR.initgr
@@ -476,6 +482,42 @@ module GR
     LibGR.axes(x_tick, y_tick, x_org, y_org, major_x, major_y, tick_size)
   end
 
+  # The axis and its native ticks and labels are valid only inside the block.
+  def axis(spec : String, *, min = Float64::NAN, max = Float64::NAN, tick = Float64::NAN,
+           org = Float64::NAN, position = Float64::NAN, major_count = 1, tick_size = Float64::NAN,
+           label_position = Float64::NAN, draw_axis_line : Bool = true, label_orientation = 0, &)
+    raise ArgumentError.new("expected X, Y or TIMESTAMP") unless spec.in?("X", "Y", "TIMESTAMP")
+    lo, hi, step = min.to_f64, max.to_f64, tick.to_f64
+    if lo.nan? || hi.nan?
+      xmin, xmax, ymin, ymax = inqwindow
+      lo = spec == "Y" ? ymin : xmin if lo.nan?
+      hi = spec == "Y" ? ymax : xmax if hi.nan?
+    end
+    raise ArgumentError.new("invalid axis limits") unless lo.finite? && hi.finite? && lo < hi
+    unless step.nan? || (step.finite? && step > 0 && (hi - lo) / step < Int32::MAX - 1)
+      raise ArgumentError.new("invalid tick interval")
+    end
+
+    axis = LibGR::AxisT.new(min: lo, max: hi, tick: step, org: org.to_f64,
+      position: position.to_f64, major_count: major_count, tick_size: tick_size.to_f64,
+      label_position: label_position.to_f64, draw_axis_line: draw_axis_line ? 1 : 0,
+      label_orientation: label_orientation)
+    LibGR.axis(spec, pointerof(axis))
+    begin
+      yield pointerof(axis)
+    ensure
+      LibGR.freeaxis(pointerof(axis))
+    end
+  end
+
+  def drawaxis(axis)
+    LibGR.drawaxis(axis)
+  end
+
+  def drawaxes(x_axis, y_axis, options = AXES_SIMPLE_AXES)
+    LibGR.drawaxes(x_axis, y_axis, options)
+  end
+
   def grid(x_tick, y_tick, x_org, y_org, major_x, major_y)
     LibGR.grid(x_tick, y_tick, x_org, y_org, major_x, major_y)
   end
@@ -528,6 +570,21 @@ module GR
 
   def inqcolorfromrgb(red, green, blue)
     LibGR.inqcolorfromrgb(red, green, blue)
+  end
+
+  # Returns {index, distance}. An index of -1 means the distance limit was exceeded.
+  def inqnearestcolorfromrgb(red, green, blue, excluded_range_min = -1, excluded_range_max = -1, distance_max = Float64::NAN)
+    index = LibGR.inqnearestcolorfromrgb(red, green, blue, excluded_range_min, excluded_range_max, distance_max, out distance)
+    {index, distance}
+  end
+
+  def setcolorlimits(min, max)
+    LibGR.setcolorlimits(min, max)
+  end
+
+  def inqcolorlimits
+    LibGR.inqcolorlimits(out min, out max)
+    {min, max}
   end
 
   def hsvtorgb(h, s, v)
@@ -761,8 +818,8 @@ module GR
     {xmin.value, xmax.value, ymin.value, ymax.value}
   end
 
-  def setbackground(red, green, blue, alpha)
-    LibGR.setbackground(red, green, blue, alpha)
+  def setbackground(xmin, xmax, ymin, ymax)
+    LibGR.setbackground(xmin, xmax, ymin, ymax)
   end
 
   def clearbackground
@@ -1065,6 +1122,23 @@ module GR
     LibGR.setthreadnumber(num)
   end
 
+  def setpicturesizeforvolume(width, height)
+    LibGR.setpicturesizeforvolume(width, height)
+  end
+
+  def setvolumebordercalculation(flag)
+    LibGR.setvolumebordercalculation(flag)
+  end
+
+  def setapproximativecalculation(flag)
+    LibGR.setapproximativecalculation(flag)
+  end
+
+  def inqvolumeflags
+    LibGR.inqvolumeflags(out border, out max_threads, out width, out height, out approximation)
+    {border, max_threads, width, height, approximation}
+  end
+
   def inqvpsize
     width = Pointer(Int32).malloc
     height = Pointer(Int32).malloc
@@ -1111,6 +1185,20 @@ module GR
 
   def settextoffset(xoff, yoff)
     LibGR.settextoffset(xoff, yoff)
+  end
+
+  def getformat(origin, min, max, tick_width, major)
+    raise ArgumentError.new("tick_width must be positive") unless tick_width > 0
+    LibGR.getformat(out reference, origin, min, max, tick_width, major)
+    reference
+  end
+
+  def ftoa(value, reference : LibGR::FormatReferenceT? = nil)
+    ref = reference || LibGR::FormatReferenceT.new
+    raise ArgumentError.new("invalid decimal precision") unless 0 <= ref.decimal_digits <= 255
+    buffer = uninitialized UInt8[512]
+    ptr = reference ? pointerof(ref) : Pointer(LibGR::FormatReferenceT).null
+    String.new(LibGR.ftoa(buffer.to_unsafe, value, ptr))
   end
 
   def version

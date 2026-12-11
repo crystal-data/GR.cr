@@ -118,7 +118,7 @@ module GR3
     fun drawtubemesh = gr3_drawtubemesh(n : LibC::Int, points : LibC::Float*, colors : LibC::Float*, radii : LibC::Float*, num_steps : LibC::Int, num_segments : LibC::Int) : LibC::Int
     fun createtubemesh = gr3_createtubemesh(mesh : LibC::Int*, n : LibC::Int, points : LibC::Float*, colors : LibC::Float*, radii : LibC::Float*, num_steps : LibC::Int, num_segments : LibC::Int) : LibC::Int
     fun drawspins = gr3_drawspins(n : LibC::Int, positions : LibC::Float*, directions : LibC::Float*, colors : LibC::Float*, cone_radius : LibC::Float, cylinder_radius : LibC::Float, cone_height : LibC::Float, cylinder_height : LibC::Float)
-    fun drawmolecule = gr3_drawmolecule(n : LibC::Int, positions : LibC::Float*, colors : LibC::Float*, radii : LibC::Float*, bond_radius : LibC::Float, bond_color : LibC::Float[3], bond_delta : LibC::Float)
+    fun drawmolecule = gr3_drawmolecule(n : LibC::Int, positions : LibC::Float*, colors : LibC::Float*, radii : LibC::Float*, bond_radius : LibC::Float, bond_color : LibC::Float*, bond_delta : LibC::Float)
     fun drawtrianglesurface = gr3_drawtrianglesurface(n : LibC::Int, triangles : LibC::Float*)
 
     # Volume rendering
