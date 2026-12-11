@@ -16,7 +16,14 @@ GR.cr has been forked from [gr-crystal](https://github.com/jmakino/gr-crystal) b
 
 #### [Official release](https://github.com/sciapp/gr/releases) - Linux, Mac, Windows
 
-Set `GRDIR` : `export GRDIR="your/path/to/gr"`
+On Linux and macOS, run `export GRDIR="your/path/to/gr"`.
+
+On Windows, extract `gr-*-Windows-x86_64-msvc.tar.gz` and set these variables in PowerShell.
+
+```powershell
+$env:GRDIR = (Resolve-Path .\gr).Path
+$env:Path = "$env:GRDIR\bin;$env:Path"
+```
 
 #### [OpenSUSE build service](https://software.opensuse.org//download.html?project=science%3Agr-framework&package=gr) - Linux
 

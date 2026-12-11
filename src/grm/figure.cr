@@ -91,7 +91,7 @@ module GRM
 
       # At this point, @created is true (figure exists in GRM)
       GRM.with_error_check("switch") { LibGRM.switch(@plot_id) } # Safe to switch to existing figure
-      GRM.with_error_check("export") { LibGRM.export(path) }
+      GRM.export(path)
       self
     end
 

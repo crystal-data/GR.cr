@@ -23,10 +23,9 @@ module GRCommon
 
     # Converts a String to a C string (null-terminated UInt8 pointer)
     def to_cchar(s)
-      cp = Pointer(UInt8).malloc(s.size + 1)
-      i = 0
-      s.each_byte { |byte| cp[i] = byte; i += 1 }
-      cp[s.size] = 0
+      cp = Pointer(UInt8).malloc(s.bytesize + 1)
+      cp.copy_from(s.to_unsafe, s.bytesize)
+      cp[s.bytesize] = 0
       cp
     end
 

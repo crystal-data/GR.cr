@@ -331,7 +331,7 @@ module GRM
     def save(path : String)
       args = build_args
       GRM.with_error_check("plot") { LibGRM.plot(args) }
-      GRM.with_error_check("export") { LibGRM.export(path) }
+      GRM.export(path)
       GRM.with_error_check("args_delete") { LibGRM.args_delete(args) }
       self
     end

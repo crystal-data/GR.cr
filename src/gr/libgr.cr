@@ -1,5 +1,9 @@
 module GR
-  {% if env("GRDIR") %}
+  {% if flag?(:win32) && env("GRDIR") %}
+    @[Link({{ env("GRDIR") + "/lib/libGR" }})]
+  {% elsif flag?(:win32) %}
+    @[Link("libGR")]
+  {% elsif env("GRDIR") %}
     @[Link(ldflags: "-L `echo $GRDIR/lib` -lGR -Wl,-rpath,`echo $GRDIR/lib`")]
   {% else %}
     @[Link("gr")]

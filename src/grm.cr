@@ -55,8 +55,8 @@ module GRM
     with_error_check("finalize") { LibGRM.finalize }
   end
 
-  def export(*args)
-    with_error_check("export") { LibGRM.export(*args) }
+  def export(path, export_xml = 0)
+    with_error_check("export") { LibGRM.export(path, export_xml) }
   end
 
   def dump_html(*args)

@@ -7,7 +7,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: ["ubuntu", "macos"]
+        os: ["ubuntu", "macos", "windows"]
     steps:
       - uses: actions/checkout@v7
       - uses: crystal-lang/install-crystal@v1
@@ -30,6 +30,21 @@ jobs:
         run: |
           brew update
           brew install libgr
+      - name: Install GR (windows)
+        if: ${{ matrix.os == 'windows' }}
+        shell: pwsh
+        run: |
+          $release = Invoke-RestMethod https://api.github.com/repos/sciapp/gr/releases/latest
+          $asset = $release.assets | Where-Object name -Like 'gr-*-Windows-x86_64-msvc.tar.gz'
+          if (!$asset) { throw "Missing Windows MSVC archive for $($release.tag_name)" }
+          Invoke-WebRequest $asset.browser_download_url -OutFile $asset.name
+          if ("sha256:$((Get-FileHash $asset.name).Hash)" -ne $asset.digest) {
+            throw "GR archive checksum mismatch"
+          }
+          $dest = New-Item -ItemType Directory -Path "$env:RUNNER_TEMP\GR SDK"
+          tar -xzf $asset.name -C $dest.FullName
+          "GRDIR=$dest\gr" >> $env:GITHUB_ENV
+          "$dest\gr\bin" >> $env:GITHUB_PATH
       - run: shards install
       - name: Run tests (ubuntu)
         if: ${{ matrix.os == 'ubuntu' }}
@@ -42,3 +57,13 @@ jobs:
         env:
           QT_QPA_PLATFORM: offscreen
         run: crystal spec
+      - name: Run tests (windows)
+        if: ${{ matrix.os == 'windows' }}
+        run: crystal spec
+      - name: Test library search without GRDIR (windows)
+        if: ${{ matrix.os == 'windows' }}
+        shell: pwsh
+        run: |
+          $env:CRYSTAL_LIBRARY_PATH = "$env:GRDIR\lib;$(crystal env CRYSTAL_LIBRARY_PATH)"
+          Remove-Item Env:GRDIR
+          crystal spec
