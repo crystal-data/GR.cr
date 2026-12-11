@@ -210,9 +210,11 @@
   </svg>
 </a><a href="https://github.com/sciapp/gr/releases">Official release</a> - Linux, Mac, Windows</h4>
 <p>On Linux and macOS, run <code>export GRDIR=&quot;your/path/to/gr&quot;</code>.</p>
-<p>On Windows, extract <code>gr-*-Windows-x86_64-msvc.tar.gz</code> and set these variables in PowerShell.</p>
+<p>On Windows, extract <code>gr-*-Windows-x86_64-msvc.tar.gz</code> (MSVC) or
+<code>gr-*-Windows-x86_64.tar.gz</code> (MinGW-w64) and set these variables in PowerShell.</p>
 <pre><code class="language-powershell">$env:GRDIR = (Resolve-Path .\gr).Path
-$env:Path = &quot;$env:GRDIR\bin;$env:Path&quot;</code></pre>
+$env:Path = &quot;$env:Path;$env:GRDIR\bin&quot;</code></pre>
+<p>For MinGW-w64, keep <code>ucrt64\bin</code> ahead of GR on <code>PATH</code> to use the MSYS2 runtime DLLs.</p>
 <h4><a id="open-suse-build-service-linux" class="anchor" href="#open-suse-build-service-linux">
   <svg class="octicon-link" aria-hidden="true">
     <use href="#octicon-link"/>
