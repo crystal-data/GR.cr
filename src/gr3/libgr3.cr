@@ -1,8 +1,8 @@
 module GR3
-  {% if flag?(:win32) && env("GRDIR") %}
-    @[Link({{ env("GRDIR") + "/lib/libGR3" }})]
+  {% if flag?(:msvc) %}
+    @[Link({{ env("GRDIR") ? env("GRDIR") + "/lib/libGR3" : "libGR3" }})]
   {% elsif flag?(:win32) %}
-    @[Link("libGR3")]
+    @[Link("GR3", ldflags: {{ env("GRDIR") ? "-L\"" + env("GRDIR") + "/lib\"" : "" }})]
   {% elsif env("GRDIR") %}
     @[Link(ldflags: "-L `echo $GRDIR/lib` -lGR3 -Wl,-rpath,`echo $GRDIR/lib`")]
   {% else %}

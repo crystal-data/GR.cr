@@ -4,7 +4,7 @@ permissions:
   contents: read
 jobs:
   build:
-    name: ${{ matrix.os }} Crystal latest
+    name: ${{ matrix.os }} Crystal latest${{ matrix.mingw && ' (MinGW-w64)' || '' }}
     runs-on: ${{ matrix.os }}-latest
     strategy:
       fail-fast: false
@@ -16,11 +16,24 @@ jobs:
             gr: Darwin-universal
           - os: windows
             gr: Windows-x86_64-msvc
+          - os: windows
+            gr: Windows-x86_64
+            mingw: true
     steps:
       - uses: actions/checkout@v7
       - uses: crystal-lang/install-crystal@v1
+        if: ${{ !matrix.mingw }}
         with:
           crystal: latest
+      - uses: msys2/setup-msys2@v2
+        if: matrix.mingw
+        id: msys2
+        with:
+          msystem: UCRT64
+          install: >-
+            mingw-w64-ucrt-x86_64-gcc
+            mingw-w64-ucrt-x86_64-crystal
+            mingw-w64-ucrt-x86_64-shards
       - name: Install latest GR
         shell: pwsh
         env:
@@ -37,6 +50,10 @@ jobs:
           $grdir = Join-Path $env:RUNNER_TEMP gr
           "GRDIR=$grdir" >> $env:GITHUB_ENV
           if ($IsWindows) { "$grdir\bin" >> $env:GITHUB_PATH }
+      - name: Add UCRT64 tools to PATH
+        if: matrix.mingw
+        run: |
+          "${{ steps.msys2.outputs.msys2-location }}\ucrt64\bin" >> $env:GITHUB_PATH
       - run: shards install
       - name: Run tests
         env:

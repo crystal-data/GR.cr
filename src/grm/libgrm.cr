@@ -1,8 +1,8 @@
 module GRM
-  {% if flag?(:win32) && env("GRDIR") %}
-    @[Link({{ env("GRDIR") + "/lib/libGRM" }})]
+  {% if flag?(:msvc) %}
+    @[Link({{ env("GRDIR") ? env("GRDIR") + "/lib/libGRM" : "libGRM" }})]
   {% elsif flag?(:win32) %}
-    @[Link("libGRM")]
+    @[Link("GRM", ldflags: {{ env("GRDIR") ? "-L\"" + env("GRDIR") + "/lib\"" : "" }})]
   {% elsif env("GRDIR") %}
     @[Link(ldflags: "-L `echo $GRDIR/lib` -lGRM -Wl,-rpath,`echo $GRDIR/lib`")]
   {% else %}

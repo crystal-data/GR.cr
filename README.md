@@ -18,12 +18,15 @@ GR.cr has been forked from [gr-crystal](https://github.com/jmakino/gr-crystal) b
 
 On Linux and macOS, run `export GRDIR="your/path/to/gr"`.
 
-On Windows, extract `gr-*-Windows-x86_64-msvc.tar.gz` and set these variables in PowerShell.
+On Windows, extract `gr-*-Windows-x86_64-msvc.tar.gz` (MSVC) or
+`gr-*-Windows-x86_64.tar.gz` (MinGW-w64) and set these variables in PowerShell.
 
 ```powershell
 $env:GRDIR = (Resolve-Path .\gr).Path
-$env:Path = "$env:GRDIR\bin;$env:Path"
+$env:Path = "$env:Path;$env:GRDIR\bin"
 ```
+
+For MinGW-w64, keep `ucrt64\bin` ahead of GR on `PATH` to use the MSYS2 runtime DLLs.
 
 #### [OpenSUSE build service](https://software.opensuse.org//download.html?project=science%3Agr-framework&package=gr) - Linux
 
