@@ -7,58 +7,36 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: ["ubuntu", "macos", "windows"]
+        include:
+          - os: ubuntu
+            gr: Ubuntu-x86_64
+          - os: macos
+            gr: Darwin-universal
+          - os: windows
+            gr: Windows-x86_64-msvc
     steps:
       - uses: actions/checkout@v7
       - uses: crystal-lang/install-crystal@v1
         with:
           crystal: latest
-      - name: Install Ubuntu packages (ubuntu)
-        if: ${{ matrix.os == 'ubuntu' }}
-        run: |
-          . /etc/os-release
-          repo="xUbuntu_${VERSION_ID}"
-          keyring=/usr/share/keyrings/science_gr-framework.gpg
-          sudo apt-get update
-          sudo apt-get install -y ca-certificates curl gpg
-          curl -fsSL "https://download.opensuse.org/repositories/science:/gr-framework/${repo}/Release.key" | gpg --dearmor | sudo tee "${keyring}" > /dev/null
-          echo "deb [signed-by=${keyring}] https://download.opensuse.org/repositories/science:/gr-framework/${repo}/ /" | sudo tee /etc/apt/sources.list.d/science_gr-framework.list
-          sudo apt-get update
-          sudo apt-get install -y gr
-      - name: Set up Homebrew (macos)
-        if: ${{ matrix.os == 'macos' }}
-        run: |
-          brew update
-          brew install libgr
-      - name: Install GR (windows)
-        if: ${{ matrix.os == 'windows' }}
+      - name: Install latest GR
         shell: pwsh
         run: |
           $release = Invoke-RestMethod https://api.github.com/repos/sciapp/gr/releases/latest
-          $asset = $release.assets | Where-Object name -Like 'gr-*-Windows-x86_64-msvc.tar.gz'
-          if (!$asset) { throw "Missing Windows MSVC archive for $($release.tag_name)" }
+          $asset = $release.assets | Where-Object name -Like 'gr-*-${{ matrix.gr }}.tar.gz'
+          if (!$asset) { throw "Missing ${{ matrix.gr }} archive for $($release.tag_name)" }
           Invoke-WebRequest $asset.browser_download_url -OutFile $asset.name
           if ("sha256:$((Get-FileHash $asset.name).Hash)" -ne $asset.digest) {
             throw "GR archive checksum mismatch"
           }
-          $dest = New-Item -ItemType Directory -Path "$env:RUNNER_TEMP\GR SDK"
-          tar -xzf $asset.name -C $dest.FullName
-          "GRDIR=$dest\gr" >> $env:GITHUB_ENV
-          "$dest\gr\bin" >> $env:GITHUB_PATH
+          tar -xzf $asset.name -C $env:RUNNER_TEMP
+          $grdir = Join-Path $env:RUNNER_TEMP gr
+          "GRDIR=$grdir" >> $env:GITHUB_ENV
+          if ($IsWindows) { "$grdir\bin" >> $env:GITHUB_PATH }
       - run: shards install
-      - name: Run tests (ubuntu)
-        if: ${{ matrix.os == 'ubuntu' }}
+      - name: Run tests
         env:
           QT_QPA_PLATFORM: offscreen
-          GRDIR: /usr/gr
-        run: crystal spec
-      - name: Run tests (macos)
-        if: ${{ matrix.os == 'macos' }}
-        env:
-          QT_QPA_PLATFORM: offscreen
-        run: crystal spec
-      - name: Run tests (windows)
-        if: ${{ matrix.os == 'windows' }}
         run: crystal spec
       - name: Test library search without GRDIR (windows)
         if: ${{ matrix.os == 'windows' }}
