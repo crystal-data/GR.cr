@@ -1,5 +1,7 @@
 name: test
 on: [push, pull_request]
+permissions:
+  contents: read
 jobs:
   build:
     name: ${{ matrix.os }} Crystal latest
@@ -21,8 +23,10 @@ jobs:
           crystal: latest
       - name: Install latest GR
         shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          $release = Invoke-RestMethod https://api.github.com/repos/sciapp/gr/releases/latest
+          $release = gh api repos/sciapp/gr/releases/latest | ConvertFrom-Json
           $asset = $release.assets | Where-Object name -Like 'gr-*-${{ matrix.gr }}.tar.gz'
           if (!$asset) { throw "Missing ${{ matrix.gr }} archive for $($release.tag_name)" }
           Invoke-WebRequest $asset.browser_download_url -OutFile $asset.name
